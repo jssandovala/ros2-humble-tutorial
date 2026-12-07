@@ -1,0 +1,13 @@
+{
+  "name": "ROS 2 Humble Desktop Full",
+  "build": {"dockerfile": "Dockerfile"},
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {"password": "ros2cours"}
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {"6080": {"label": "Bureau Linux noVNC", "onAutoForward": "notify", "visibility": "private"}},
+  "containerEnv": {"ROS_LOCALHOST_ONLY": "1"},
+  "customizations": {"vscode": {"extensions": ["ms-python.python", "ms-vscode.cpptools"]}},
+  "hostRequirements": {"cpus": 2, "memory": "8gb", "storage": "32gb"}
+}
