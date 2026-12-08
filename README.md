@@ -1,30 +1,39 @@
-# ROS 2 Humble — V2
+# ROS 2 Humble Tutorial
 
-Créer un nouveau Codespace sur ce dépôt (2 CPU). Le dépôt est le workspace, accessible aussi par `~/ros2_ws`. Le script postCreate clone la branche humble du SCARA, installe les dépendances déclarées avec rosdep et compile. Cette installation n’a pas été testée sur Codespaces. Le dépôt SCARA est externe et ignoré par Git : les modifications locales de celui-ci ne sont pas sauvegardées dans ce dépôt.
+A ready-to-use ROS 2 Humble environment for GitHub Codespaces.
 
-Ouvrir le port privé 6080 pour le bureau noVNC (mot de passe ros2cours).
+## 1. Start the environment
 
-## Turtlesim
-Dans trois terminaux :
+Click [Open in GitHub Codespaces](https://codespaces.new/jssandovala/ros2-humble-tutorial) and wait for the setup to complete.
+
+## 2. Run the publisher
+
+Open a terminal:
+
 ```bash
-ros2 run turtlesim turtlesim_node
+cd ~/ros2_ws
+source install/setup.bash
 ros2 run ros2_basics publisher
+```
+
+## 3. Run the subscriber
+
+Open a second terminal:
+
+```bash
+cd ~/ros2_ws
+source install/setup.bash
 ros2 run ros2_basics subscriber
 ```
-Le publisher commande un cercle, le subscriber affiche la pose.
 
-## SCARA
-```bash
-cd ~/ros2_ws
-colcon list
-find src/scara_tutorial_ros2 -iname 'README*' -o -name '*.launch.py'
-```
-Suivre les instructions du dépôt amont : https://github.com/ICube-Robotics/scara_tutorial_ros2/tree/humble . Les noms des launch et dépendances spécifiques n’ont pas pu être vérifiés.
+## 4. Visualize the ROS 2 network
 
-## Recompiler
+Open a third terminal:
+
 ```bash
-cd ~/ros2_ws
-colcon build --symlink-install --executor sequential
-source install/setup.bash
+rqt_graph
 ```
-Si l’installation initiale échoue, consulter les logs et relancer `bash .devcontainer/setup.sh` depuis la racine du dépôt après correction. Arrêter le Codespace après usage.
+
+Open port 6080 to access the graphical desktop. The password is `ros2cours`.
+
+Stop your Codespace when you finish working.
