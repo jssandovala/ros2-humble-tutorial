@@ -14,7 +14,7 @@ class Publisher(Node):
         msg.angular.z = 1.0
         self.pub.publish(msg)
 
-if __name__ == '__main__':
+def main():
     rclpy.init()
     node = Publisher()
     try:
@@ -25,3 +25,7 @@ if __name__ == '__main__':
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

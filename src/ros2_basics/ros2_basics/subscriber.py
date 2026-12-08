@@ -10,7 +10,7 @@ class Subscriber(Node):
     def callback(self, msg):
         self.get_logger().info(f'x={msg.x:.2f}, y={msg.y:.2f}, theta={msg.theta:.2f}', throttle_duration_sec=1.0)
 
-if __name__ == '__main__':
+def main():
     rclpy.init()
     node = Subscriber()
     try:
@@ -21,3 +21,7 @@ if __name__ == '__main__':
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()
