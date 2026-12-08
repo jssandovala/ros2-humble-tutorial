@@ -1,0 +1,14 @@
+# ROS 2
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# External repositories
+/src/scara_tutorial_ros2/
