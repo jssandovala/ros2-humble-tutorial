@@ -1,0 +1,10 @@
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.5.1
+roboticstoolbox-python==1.1.1
+spatialmath-python==1.1.10
+spatialgeometry==1.1.0
+swift-sim==1.1.0
+pgraph-python==0.6.5
+rtb-data==2.0.0
+pyquaternion==0.9.9
